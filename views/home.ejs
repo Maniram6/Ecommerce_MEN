@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+  <h1>Welcome to our E-Commerce Site</h1>
+  
+  <% if (user) { %>
+    <p>Hello, <%= user.name %>!</p>
+  <% } %>
+
+  <h2>Products</h2>
+  <div class="products">
+    <% products.forEach(product => { %>
+      <div class="product">
+        <h3><%= product.name %></h3>
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+        <p><%= product.description %></p>
+        <p>Price: $<%= product.price %></p>
+        <p>Category: <%= product.category %></p>
+        <% if (user && user.isAdmin) { %>
+          <div class="admin-controls">
+            <a href="/products/<%= product._id %>/edit" class="btn-edit">Edit</a>
+            <form action="/products/<%= product._id %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn-delete">Delete</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+    <% }); %>
+  </div>
+
+<%- include('partials/footer') %>
